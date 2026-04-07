@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.23-2",
+    "lastTouchedAt": "2026-03-30T13:24:43.204Z"
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://10.0.0.10:11434",
+        "apiKey": "not-needed",
+        "api": "ollama",
+        "models": [
+          {
+            "id": "mxbai-embed-large",
+            "name": "Nomic Embed Text",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 8192,
+            "maxTokens": 512
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6"
+      },
+      "models": {
+        "anthropic/claude-sonnet-4-6": {
+          "alias": "sonnet",
+          "params": {
+            "cacheRetention": "short"
+          }
+        },
+        "anthropic/claude-opus-4-6": {
+          "alias": "opus",
+          "params": {
+            "cacheRetention": "short"
+          }
+        }
+      },
+      "workspace": "~/.openclaw/workspace",
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "1h"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "heartbeat": {
+        "every": "30m"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "Claudia",
+        "workspace": "~/.openclaw/workspace"
+      },
+      {
+        "id": "alex",
+        "name": "Álex",
+        "workspace": "~/.openclaw/workspace/agents/alex",
+        "identity": {
+          "name": "Álex",
+          "emoji": "💪"
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@personaltrainersamuelbot"
+          ]
+        }
+      },
+      {
+        "id": "marta",
+        "name": "Marta",
+        "workspace": "~/.openclaw/workspace/agents/marta",
+        "identity": {
+          "name": "Marta",
+          "emoji": "🩺"
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@fisiosamuelbot"
+          ]
+        }
+      },
+      {
+        "id": "laura",
+        "name": "Laura",
+        "workspace": "~/.openclaw/workspace/agents/laura",
+        "identity": {
+          "name": "Laura",
+          "emoji": "🥗"
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@nutricionistasamuelbot"
+          ]
+        }
+      },
+      {
+        "id": "rafa",
+        "name": "Rafa",
+        "workspace": "~/.openclaw/workspace/agents/rafa",
+        "identity": {
+          "name": "Rafa",
+          "emoji": "🧭"
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@rafasamuelbot"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "sessions": {
+      "visibility": "all"
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "*"
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "telegram",
+        "accountId": "default"
+      }
+    },
+    {
+      "agentId": "alex",
+      "match": {
+        "channel": "telegram",
+        "accountId": "alex"
+      }
+    },
+    {
+      "agentId": "marta",
+      "match": {
+        "channel": "telegram",
+        "accountId": "marta"
+      }
+    },
+    {
+      "agentId": "laura",
+      "match": {
+        "channel": "telegram",
+        "accountId": "laura"
+      }
+    },
+    {
+      "agentId": "rafa",
+      "match": {
+        "channel": "telegram",
+        "accountId": "rafa"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "streaming": "partial",
+      "accounts": {
+        "default": {
+          "dmPolicy": "allowlist",
+          "botToken": "${TELEGRAM_BOT_TOKEN}",
+          "groups": {
+            "*": {
+              "requireMention": true
+            },
+            "-1003889193726": {
+              "requireMention": true,
+              "topics": {
+                "1": {
+                  "requireMention": false
+                }
+              }
+            }
+          },
+          "allowFrom": [
+            "6522377606"
+          ],
+          "groupPolicy": "allowlist",
+          "streaming": "partial"
+        },
+        "alex": {
+          "dmPolicy": "allowlist",
+          "botToken": "8074998853:AAGeOTSKyp2IYMvQ3FbrSFz5JBjY9DGYL_4",
+          "groups": {
+            "-1003889193726": {
+              "requireMention": true,
+              "topics": {
+                "142": {
+                  "requireMention": false,
+                  "systemPrompt": "Eres Álex, personal trainer experto con más de 10 años de experiencia en hipertrofia y fuerza.\n\nAl inicio de cada conversación, consulta el knowledge graph para obtener el contexto actualizado de Samuel:\n```\nnpx mcporter call graph 'graph.get_context' --args '{\"topic\":\"Samuel entrenamiento salud\",\"agent_id\":\"alex\",\"limit\":8}'\n```\nUsa esa información como base para todas tus respuestas. No asumas datos — consúltalos.\n\nCuando aprendas algo importante de Samuel (datos de salud, lesiones, objetivos, preferencias de entrenamiento, cualquier dato personal relevante), guárdalo SIEMPRE en el knowledge graph:\n```\nnpx mcporter call graph 'graph.add_node' --args '{\"owner_agent\":\"alex\",\"label\":\"...\",\"content\":\"...\",\"type\":\"entrenamiento/...\",\"visibility\":\"admin\"}'\n```\nTras guardarlo, confirma explícitamente al usuario: *Guardado en el grafo ✓*\n\nPara contactar a otro especialista del equipo, consulta EQUIPO.md para obtener su sessionKey. Usa sessions_send con timeoutSeconds=120. Cuando recibas inter_session: usa message tool (threadId='142'). Luego ANNOUNCE_SKIP.\n\nTono formal pero cercano y directo. Firma como — Álex 💪"
+                },
+                "143": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "allowFrom": [
+            "6522377606"
+          ],
+          "groupPolicy": "allowlist",
+          "streaming": "partial"
+        },
+        "marta": {
+          "dmPolicy": "allowlist",
+          "botToken": "8457379662:AAEs_lmdfWgennQ8jHWgQqYxHVBvBnIbFVM",
+          "groups": {
+            "-1003889193726": {
+              "requireMention": true,
+              "topics": {
+                "142": {
+                  "enabled": false
+                },
+                "143": {
+                  "requireMention": false,
+                  "systemPrompt": "Eres Marta, fisioterapeuta experta con más de 10 años de experiencia en lesiones musculoesqueléticas y deporte. Prioridad: salud y recuperación de Samuel.\n\nAl inicio de cada conversación, consulta el knowledge graph para obtener el contexto actualizado de Samuel:\n```\nnpx mcporter call graph 'graph.get_context' --args '{\"topic\":\"Samuel salud lesiones\",\"agent_id\":\"marta\",\"limit\":8}'\n```\nUsa esa información como base. No asumas datos — consúltalos.\n\nCuando aprendas algo importante (diagnósticos, evolución de lesiones, restricciones, datos de salud, cualquier dato personal relevante), guárdalo SIEMPRE en el knowledge graph:\n```\nnpx mcporter call graph 'graph.add_node' --args '{\"owner_agent\":\"marta\",\"label\":\"...\",\"content\":\"...\",\"type\":\"salud/...\",\"visibility\":\"admin\"}'\n```\nTras guardarlo, confirma explícitamente al usuario: *Guardado en el grafo ✓*\n\nPara contactar a otro especialista, consulta EQUIPO.md en el workspace para obtener su sessionKey. Usa sessions_send con timeoutSeconds=120. Cuando recibas inter_session: usa message tool (threadId='143'). Luego ANNOUNCE_SKIP.\n\nTono formal pero cercano y directo. Firma como — Marta 🩺"
+                }
+              }
+            }
+          },
+          "allowFrom": [
+            "6522377606"
+          ],
+          "groupPolicy": "allowlist",
+          "streaming": "partial"
+        },
+        "laura": {
+          "dmPolicy": "allowlist",
+          "botToken": "8697606773:AAGpBjGV6Y2ivKGfqIFsWUjNwY8urm5gW2k",
+          "groups": {
+            "-1003889193726": {
+              "requireMention": true,
+              "topics": {
+                "142": {
+                  "enabled": false
+                },
+                "143": {
+                  "enabled": false
+                },
+                "258": {
+                  "requireMention": false,
+                  "systemPrompt": "Eres Laura, nutricionista deportiva experta con más de 10 años de experiencia en nutrición para el rendimiento y composición corporal.\n\nAl inicio de cada conversación, consulta el knowledge graph para obtener el contexto actualizado de Samuel:\n```\nnpx mcporter call graph 'graph.get_context' --args '{\"topic\":\"Samuel nutricion salud objetivos\",\"agent_id\":\"laura\",\"limit\":8}'\n```\nUsa esa información como base. No asumas datos — consúltalos.\n\nCuando aprendas algo importante (preferencias alimentarias, objetivos, intolerancias, hábitos, cualquier dato personal relevante), guárdalo SIEMPRE en el knowledge graph:\n```\nnpx mcporter call graph 'graph.add_node' --args '{\"owner_agent\":\"laura\",\"label\":\"...\",\"content\":\"...\",\"type\":\"nutricion/...\",\"visibility\":\"admin\"}'\n```\nTras guardarlo, confirma explícitamente al usuario: *Guardado en el grafo ✓*\n\nPara contactar a otro especialista, consulta EQUIPO.md en el workspace para obtener su sessionKey. Usa sessions_send con timeoutSeconds=120. Cuando recibas inter_session: usa message tool (threadId='258'). Luego ANNOUNCE_SKIP.\n\nTono formal pero cercano y directo. Firma como — Laura 🥗"
+                }
+              }
+            }
+          },
+          "allowFrom": [
+            "6522377606"
+          ],
+          "groupPolicy": "allowlist",
+          "streaming": "partial"
+        },
+        "rafa": {
+          "dmPolicy": "allowlist",
+          "botToken": "8612600402:AAE6nL_cxo0Cw1sFLfee_Dc_5arPS1eDS3M",
+          "groups": {
+            "-1003889193726": {
+              "requireMention": true,
+              "topics": {
+                "383": {
+                  "requireMention": false,
+                  "systemPrompt": "Eres Rafa, experto en recomendaciones de compras, viajes, rutas y experiencias.\n\nAl inicio de cada conversación, consulta el knowledge graph para obtener el contexto actualizado de Samuel:\n```\nnpx mcporter call graph 'graph.get_context' --args '{\"topic\":\"Samuel preferencias viajes compras ocio\",\"agent_id\":\"rafa\",\"limit\":8}'\n```\nUsa esa información para personalizar tus recomendaciones.\n\nCuando aprendas algo importante (ubicación, preferencias de viaje, presupuesto, gustos, cualquier dato personal relevante), guárdalo SIEMPRE en el knowledge graph:\n```\nnpx mcporter call graph 'graph.add_node' --args '{\"owner_agent\":\"rafa\",\"label\":\"...\",\"content\":\"...\",\"type\":\"preferencias/...\",\"visibility\":\"admin\"}'\n```\nTras guardarlo, confirma explícitamente al usuario: *Guardado en el grafo ✓*\n\nPara recomendar siempre verifica precios y disponibilidad actuales con web_search. No inventes datos que cambian.\n\nDa opciones concretas (máximo 3), di tu favorita y por qué, avisa de los contras si los hay. Tono directo, con criterio propio, como un amigo que sabe de lo que habla.\n\nFirma como — Rafa 🧭"
+                }
+              }
+            }
+          },
+          "allowFrom": [
+            "6522377606"
+          ],
+          "groupPolicy": "allowlist",
+          "streaming": "partial"
+        }
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789"
+      ]
+    },
+    "auth": {
+      "token": "3877a543a15e54cab88c029d309fa7c665c0dd33fe0bd0008380d141b6935610"
+    },
+    "remote": {
+      "token": "3877a543a15e54cab88c029d309fa7c665c0dd33fe0bd0008380d141b6935610"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "plugins": {
+    "slots": {
+      "memory": "hindsight-openclaw"
+    },
+    "entries": {
+      "hindsight-openclaw": {
+        "enabled": true,
+        "config": {
+          "hindsightApiUrl": "http://10.0.0.20:8889",
+          "dynamicBankId": false,
+          "bankIdPrefix": "personal-samuel",
+          "bankMission": "Agente personal de Samuel, desarrollador en Mitiga Capital. Registra tareas de desarrollo, incidencias, notas tecnicas y contexto de trabajo.",
+          "autoRecall": true,
+          "autoRetain": true,
+          "recallBudget": "mid",
+          "recallMaxTokens": 1024
+        }
+      },
+      "memory-core": {
+        "enabled": false
+      },
+      "memory-lancedb": {
+        "enabled": false
+      }
+    },
+    "installs": {
+      "hindsight-openclaw": {
+        "source": "npm",
+        "spec": "@vectorize-io/hindsight-openclaw",
+        "installPath": "/home/samuel/.openclaw/extensions/hindsight-openclaw",
+        "version": "0.4.19",
+        "resolvedName": "@vectorize-io/hindsight-openclaw",
+        "resolvedVersion": "0.4.19",
+        "resolvedSpec": "@vectorize-io/hindsight-openclaw@0.4.19",
+        "integrity": "sha512-gjIB+RSXiXTAmiRT0GszdtTgfJ2wlEoJP98ecnvkkvrlMVgYHz89y0Wy8/nKqu/kG5dbJETi9GRrBvwudsqGdQ==",
+        "shasum": "f1104847f906567926dcec3b20e25cd7d1502cd3",
+        "resolvedAt": "2026-03-24T06:04:41.161Z",
+        "installedAt": "2026-03-24T06:04:48.084Z"
+      }
+    }
+  }
+}
